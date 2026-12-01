@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pasion a Caballo</title>
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Nunito:wght@400;600;700&family=Rye&display=swap" rel="stylesheet">
     <!-- Conexión con CSS -->
     <link rel="stylesheet" href="styles.css">
     <!-- Conexión con Supabase SDK -->
@@ -11,9 +15,27 @@
     <!-- Tu archivo separado de Supabase -->
     <script src="DataBase.js" defer></script>
     <!-- Tu archivo de scripts generales -->    
-    <script src="script.js" defer></script>
+    <script type="module" src="script.js"></script>
 </head>
 <body>
+    <!-- =========================
+         ANIMACIÓN DE INICIO (CABALLO 3D GLB)
+    ========================== -->
+    <div id="introOverlay" class="intro-overlay" aria-label="Bienvenida a Pasion a Caballo">
+        <div class="intro-scene">
+            <div class="intro-title-wrap">
+                <span class="intro-kicker">Tradición &amp; Campo</span>
+                <h2 class="intro-title">Pasion a Caballo</h2>
+            </div>
+
+            <!-- Aquí Three.js montará el modelo GLB -->
+            <div id="horse3dContainer" class="intro-3d-stage" aria-hidden="true">
+                <p id="horse3dStatus" class="intro-status">Preparando escena...</p>
+            </div>
+        </div>
+
+        <button type="button" id="skipIntroBtn" class="intro-skip">Saltar →</button>
+    </div>
     <!-- =========================
          ENCABEZADO
     ========================== -->
@@ -35,7 +57,9 @@
         <nav>
             <a href="index.html">Inicio</a>
             <a href="#nosotros">Nosotros</a>
-            <a href="#servicios">Tienda</a>
+            <a href="#gorras">Gorras</a>
+            <a href="#sombreros">Sombreros</a>
+            <a href="#ponchos">Ponchos</a>
             <a href="#galeria">Galería</a>
             <a href="#contacto">Contacto</a>
         </nav>
@@ -53,8 +77,9 @@
                 <span id="profileUserName" class="profile-user-name" hidden></span>
             </summary>
             <div class="profile-dropdown">
-                <a href="registro.html">Registrarse</a>
-                <a href="ingresar.html">Iniciar sesión</a>
+                <a href="registro.html" data-auth-link>Registrarse</a>
+                <a href="ingresar.html" data-auth-link>Iniciar sesión</a>
+                <button type="button" id="logoutButton" hidden>Cerrar sesión</button>
             </div>
         </details>
     </header>
@@ -79,124 +104,205 @@
     <!-- =========================
          NOSOTROS
     ========================== -->
-    <section id="nosotros" class="section">
-        <h2>Sobre Nosotros</h2>
-        <p class="texto-centro">
-            Somos un sitio dedicado a compartir nuestra pasión por los caballos y el mundo equino.
-            Nuestro objetivo es brindar información sobre sus razas, características, cuidados y bienestar.
-            Queremos crear un espacio donde los amantes de los caballos puedan aprender, descubrir y disfrutar de todo lo relacionado con estos increíbles animales.
-        </p>
+    <section id="nosotros" class="section section-agro nosotros">
+        <div class="section-inner">
+            <p class="section-kicker">Raíces y tradición</p>
+            <h2>Sobre Nosotros</h2>
+            <div class="nosotros-layout">
+                <div class="nosotros-texto">
+                    <p>
+                        Somos un sitio dedicado a compartir nuestra pasión por los caballos y el mundo equino.
+                        Nuestro objetivo es brindar información sobre sus razas, características, cuidados y bienestar.
+                    </p>
+                    <p>
+                        Queremos crear un espacio donde los amantes del campo puedan aprender, descubrir y disfrutar
+                        de todo lo relacionado con estos increíbles animales, su nobleza y el trabajo rural que los rodea.
+                    </p>
+                </div>
+                <div class="nosotros-valores">
+                    <article class="valor-card">
+                        <h3>Tradición campesina</h3>
+                        <p>Respetamos el trabajo de campo y la cultura equina que nos identifica.</p>
+                    </article>
+                    <article class="valor-card">
+                        <h3>Cuidado y bienestar</h3>
+                        <p>Promovemos el trato responsable y el bienestar de cada caballo.</p>
+                    </article>
+                    <article class="valor-card">
+                        <h3>Calidad artesanal</h3>
+                        <p>Seleccionamos productos pensados para la vida rural y el jinete.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
     </section>
     <!-- =========================
          Gorras
     ========================== -->
-    <section id="servicios" class="section">
-        <h2>Gorras</h2>
-        <div class="cards">
-            <div class="card ">
-                <img class="Serviceimage" src="Gorra1.jpg" alt="Gorra 1">
-                <h3>Gorra Con Bordado a Mano</h3>
-                <button onclick="mostrarServicio('Buena eleccion')">
-                    Ver más
-                </button>
-            </div>
-            <div class="card">
-                <img class="Serviceimage" src="Gorra2.jpg" alt="Gorra 2">
-                <h3>Gorra con Estrella</h3>
-                <button onclick="mostrarServicio('Buena eleccion')">
-                    Ver más
-                </button>
-            </div>
-            <div class="card">
-                <img class="Serviceimage" src="Gorra3.jpg" alt="Gorra 3">
-                <h3>Gorra de Algodón</h3>
-                <button onclick="mostrarServicio('Servicio 03')">
-                    Ver más
-                </button>
+    <section id="gorras" class="section section-agro productos productos--gorras">
+        <div class="section-inner">
+            <p class="section-kicker">Tienda de campo</p>
+            <h2>Gorras</h2>
+            <p class="section-intro">Protección y estilo para el trabajo diario y las cabalgatas.</p>
+            <div class="product-grid">
+                <article class="product-card">
+                    <div class="product-media">
+                        <img src="Productos/Gorra1.jpg" alt="Gorra con bordado a mano">
+                        <span class="product-badge">Artesanal</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Gorra con bordado a mano</h3>
+                        <p>Diseño resistente con detalles tradicionales, ideal para el sol de campo.</p>
+                        <button type="button" onclick="mostrarServicio('Gorra con bordado a mano')">Ver más</button>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-media">
+                        <img src="Productos/Gorra2.jpg" alt="Gorra con estrella">
+                        <span class="product-badge">Campo</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Gorra con estrella</h3>
+                        <p>Comodidad y carácter para acompañarte en cada jornada.</p>
+                        <button type="button" onclick="mostrarServicio('Gorra con estrella')">Ver más</button>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-media">
+                        <img src="Productos/Gorra3.jpg" alt="Gorra de algodón">
+                        <span class="product-badge">Clásica</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Gorra de algodón</h3>
+                        <p>Ligera, fresca y práctica para largas horas al aire libre.</p>
+                        <button type="button" onclick="mostrarServicio('Gorra de algodón')">Ver más</button>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
     <!-- =========================
          Sombreros
     ========================== -->
-    <section id="servicios" class="section">
-        <h2>Sombreros</h2>
-        <div class="cards">
-            <div class="card ">
-                <img class="Serviceimage" src="Sombrero1.jpg" alt="Sombrero 1">
-                <h3>Sombrero Con Bordado a Mano</h3>
-                <button onclick="mostrarServicio('Buena eleccion')">
-                    Ver más
-                </button>
-            </div>
-            <div class="card">
-                <img class="Serviceimage" src="Sombrero2.jpg" alt="Sombrero 2">
-                <h3>Sombrero con Estrella</h3>
-                <button onclick="mostrarServicio('Buena eleccion')">
-                    Ver más
-                </button>
-            </div>
-            <div class="card">
-                <img class="Serviceimage" src="Sombrero3.jpg" alt="Sombrero 3">
-                <h3>Sombrero de Algodón</h3>
-                <button onclick="mostrarServicio('Servicio 03')">
-                    Ver más
-                </button>
+    <section id="sombreros" class="section section-agro productos productos--sombreros">
+        <div class="section-inner">
+            <p class="section-kicker">Tienda de campo</p>
+            <h2>Sombreros</h2>
+            <p class="section-intro">Tradición y protección bajo el sol, con el auténtico espíritu agropecuario.</p>
+            <div class="product-grid">
+                <article class="product-card">
+                    <div class="product-media">
+                        <img src="Productos/Sombrero1.jpg" alt="Sombrero con bordado a mano">
+                        <span class="product-badge">Artesanal</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Sombrero con bordado a mano</h3>
+                        <p>Elegancia rural con acabados hechos a mano para el jinete.</p>
+                        <button type="button" onclick="mostrarServicio('Sombrero con bordado a mano')">Ver más</button>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-media">
+                        <img src="Productos/Sombrero2.jpg" alt="Sombrero con estrella">
+                        <span class="product-badge">Campo</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Sombrero con estrella</h3>
+                        <p>Un clásico de la faena con presencia y personalidad.</p>
+                        <button type="button" onclick="mostrarServicio('Sombrero con estrella')">Ver más</button>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-media">
+                        <img src="Productos/Sombrero3.jpg" alt="Sombrero de algodón">
+                        <span class="product-badge">Clásico</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Sombrero de algodón</h3>
+                        <p>Fresco, liviano y cómodo para el trabajo y el paseo.</p>
+                        <button type="button" onclick="mostrarServicio('Sombrero de algodón')">Ver más</button>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
     <!-- =========================
          Ponchos
     ========================== -->
-    <section id="servicios" class="section">
-        <h2>Ponchos</h2>
-        <div class="cards">
-            <div class="card ">
-                <img class="Serviceimage" src="Poncho1.jpg" alt="Poncho 1">
-                <h3>Poncho Con Bordado a Mano</h3>
-                <button onclick="mostrarServicio('Buena eleccion')">
-                    Ver más
-                </button>
-            </div>
-            <div class="card">
-                <img class="Serviceimage" src="Poncho2.jpg" alt="Poncho 2">
-                <h3>Poncho estrella</h3>
-                <button onclick="mostrarServicio('Buena eleccion')">
-                    Ver más
-                </button>
-            </div>
-            <div class="card">
-                <img class="Serviceimage" src="Poncho3.jpg" alt="Poncho 3">
-                <h3>Poncho de Algodón</h3>
-                <button onclick="mostrarServicio('Buena eleccion')">
-                    Ver más
-                </button>
+    <section id="ponchos" class="section section-agro productos productos--ponchos">
+        <div class="section-inner">
+            <p class="section-kicker">Tienda de campo</p>
+            <h2>Ponchos</h2>
+            <p class="section-intro">Abrigo y tradición para las mañanas frías y las tardes en el potrero.</p>
+            <div class="product-grid">
+                <article class="product-card">
+                    <div class="product-media">
+                        <img src="Productos/Poncho1.jpg" alt="Poncho con bordado a mano">
+                        <span class="product-badge">Artesanal</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Poncho con bordado a mano</h3>
+                        <p>Tejido con identidad y calidez, inspirado en la tradición rural.</p>
+                        <button type="button" onclick="mostrarServicio('Poncho con bordado a mano')">Ver más</button>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-media">
+                        <img src="Productos/Poncho2.jpg" alt="Poncho estrella">
+                        <span class="product-badge">Campo</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Poncho estrella</h3>
+                        <p>Un diseño con carácter para acompañarte en el campo.</p>
+                        <button type="button" onclick="mostrarServicio('Poncho estrella')">Ver más</button>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-media">
+                        <img src="Productos/Poncho3.jpg" alt="Poncho de algodón">
+                        <span class="product-badge">Clásico</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Poncho de algodón</h3>
+                        <p>Suave, cómodo y versátil para el uso diario.</p>
+                        <button type="button" onclick="mostrarServicio('Poncho de algodón')">Ver más</button>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
     <!-- =========================
          GALERÍA
     ========================== -->
-    <section id="galeria" class="section">
-        <h2>Galería</h2>
-        <div class="galeria">
-            <img
-                src="Doma.jpg"
-                alt="Imagen 1"
-                onclick="ampliarImagen(this)"   
-            >
-            <img
-                src="Paseo.jpg"
-                alt="Imagen 2"
-                onclick="ampliarImagen(this)"   
-            >
-            <img
-                src="Pesebrera.jpg"
-                alt="Imagen 3"
-                onclick="ampliarImagen(this)"   
-            >
+    <section id="galeria" class="section section-agro galeria-agro">
+        <div class="section-inner">
+            <p class="section-kicker">Vida en el campo</p>
+            <h2>Galería</h2>
+            <p class="section-intro">Momentos de doma, cabalgata y trabajo en pesebrera. Haz clic en una imagen para ampliarla.</p>
+            <div class="galeria-grid">
+                <figure class="galeria-item">
+                    <img src="FotosCaballos/Doma.jpg" alt="Doma de caballo" loading="lazy">
+                    <figcaption>Doma y confianza</figcaption>
+                </figure>
+                <figure class="galeria-item">
+                    <img src="FotosCaballos/Paseo.jpg" alt="Paseo a caballo" loading="lazy">
+                    <figcaption>Paseo por el potrero</figcaption>
+                </figure>
+                <figure class="galeria-item">
+                    <img src="FotosCaballos/Pesebrera.jpg" alt="Trabajo en pesebrera" loading="lazy">
+                    <figcaption>Trabajo en pesebrera</figcaption>
+                </figure>
+            </div>
         </div>
     </section>
+
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+        <button type="button" class="lightbox-close" aria-label="Cerrar imagen">&times;</button>
+        <figure class="lightbox-content">
+            <img id="lightbox-img" src="" alt="">
+            <figcaption id="lightbox-caption"></figcaption>
+        </figure>
+    </div>
     <!-- =========================
          CONTACTO
     ========================== -->
@@ -276,12 +382,7 @@
          PIE DE PÁGINA
     ========================== -->
     <footer>
-        <p>
-            © 2026 Pasion a Caballo - Plantilla educativa
-        </p>
-        <p>
-            Página creada con HTML, CSS y JavaScript
-        </p>
+        <p>© 2026 Pasion a Caballo</p>
     </footer>
 </body>
 </html>
