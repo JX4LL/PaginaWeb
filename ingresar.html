@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar sesión | Pasion a Caballo</title>
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Nunito:wght@400;600;700&family=Rye&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <!-- Conexión con Supabase SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
@@ -34,7 +38,9 @@
         <nav>
             <a href="index.html">Inicio</a>
             <a href="index.html#nosotros">Nosotros</a>
-            <a href="index.html#servicios">Servicios</a>
+            <a href="index.html#gorras">Gorras</a>
+            <a href="index.html#sombreros">Sombreros</a>
+            <a href="index.html#ponchos">Ponchos</a>
             <a href="index.html#galeria">Galería</a>
             <a href="index.html#contacto">Contacto</a>
         </nav>
@@ -51,8 +57,9 @@
                 </svg>
             </summary>
             <div class="profile-dropdown">
-                <a href="registro.html">Registrarse</a>
-                <a href="ingresar.html">Iniciar sesión</a>
+                <a href="registro.html" data-auth-link>Registrarse</a>
+                <a href="ingresar.html" data-auth-link>Iniciar sesión</a>
+                <button type="button" id="logoutButton" hidden>Cerrar sesión</button>
             </div>
         </details>
     </header>
