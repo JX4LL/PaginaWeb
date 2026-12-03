@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de compras | Pasion a Caballo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Nunito:wght@400;600;700&family=Rye&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="DataBase.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                <path d="M6 4v9c0 13 20 13 20 0V4" class="horseshoe-shape"></path>
+                <path d="M10 5v8c0 8 12 8 12 0V5" class="horseshoe-inner"></path>
+                <path d="M4.5 4h3M24.5 4h3" class="horseshoe-cap"></path>
+                <circle cx="6" cy="10" r="1.2" class="horseshoe-nail"></circle>
+                <circle cx="8" cy="18" r="1.2" class="horseshoe-nail"></circle>
+                <circle cx="12" cy="21" r="1.2" class="horseshoe-nail"></circle>
+                <circle cx="20" cy="21" r="1.2" class="horseshoe-nail"></circle>
+                <circle cx="24" cy="18" r="1.2" class="horseshoe-nail"></circle>
+                <circle cx="26" cy="10" r="1.2" class="horseshoe-nail"></circle>
+            </svg>
+            Pasion a Caballo
+        </div>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="index.html#gorras">Productos</a>
+        </nav>
+    </header>
+
+    <main class="shopping-list-main">
+        <section class="shopping-list-card" aria-labelledby="shopping-list-title">
+            <p class="section-kicker">Tu espacio personal</p>
+            <h1 id="shopping-list-title">Mi lista de compras</h1>
+            <section id="shoppingListAuthRequired" class="shopping-list-auth" hidden>
+                <p>Inicia sesión para ver tu lista de compras y tu carrito.</p>
+                <a class="shopping-list-button" href="ingresar.html?redirect=ListaDeCompras.html">Iniciar sesión</a>
+            </section>
+            <section id="shoppingListContent" hidden>
+                <form id="shoppingListForm" class="shopping-list-form">
+                    <label for="shoppingListItem">Artículo</label>
+                    <div class="shopping-list-input-row">
+                        <input id="shoppingListItem" name="item" type="text" maxlength="120" placeholder="Ej. Sombrero de campo" required>
+                        <button type="submit">Agregar</button>
+                    </div>
+                </form>
+                <p id="shoppingListMessage" class="shopping-list-message" role="status" aria-live="polite"></p>
+                <ul id="shoppingListItems" class="shopping-list-items"></ul>
+                <section class="shopping-cart-section" aria-labelledby="shopping-cart-title">
+                    <h2 id="shopping-cart-title">Productos por comprar</h2>
+                    <p id="shoppingCartMessage" class="shopping-list-message" role="status" aria-live="polite">Tu carrito está vacío.</p>
+                    <ul id="shoppingCartItems" class="shopping-list-items shopping-cart-items"></ul>
+                    <p id="shoppingCartTotal" class="shopping-cart-total">Total: $0 COP</p>
+                    <button type="button" id="checkoutButton" class="shopping-list-button" disabled>Comprar ya</button>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Pasion a Caballo</p>
+    </footer>
+</body>
+</html>
