@@ -4,36 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pasion a Caballo</title>
-    <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Nunito:wght@400;600;700&family=Rye&display=swap" rel="stylesheet">
-    <!-- Conexión con CSS -->
     <link rel="stylesheet" href="styles.css">
-    <!-- Conexión con Supabase SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-    <!-- Tu archivo separado de Supabase -->
     <script src="DataBase.js" defer></script>
-    <!-- Tu archivo de scripts generales -->    
     <script type="module" src="script.js"></script>
 </head>
 <body>
-    <!-- =========================
+    <!-- ==========================================
          ANIMACIÓN DE INICIO (CABALLO 3D GLB)
-    ========================== -->
+    =========================================== -->
     <div id="introOverlay" class="intro-overlay" aria-label="Bienvenida a Pasion a Caballo">
         <div class="intro-scene">
             <div class="intro-title-wrap">
                 <span class="intro-kicker">Tradición &amp; Campo</span>
                 <h2 class="intro-title">Pasion a Caballo</h2>
             </div>
-
-            <!-- Aquí Three.js montará el modelo GLB -->
             <div id="horse3dContainer" class="intro-3d-stage" aria-hidden="true">
                 <p id="horse3dStatus" class="intro-status">Preparando escena...</p>
             </div>
         </div>
-
         <button type="button" id="skipIntroBtn" class="intro-skip">Saltar →</button>
     </div>
     <!-- =========================
@@ -101,11 +93,6 @@
                 Conoce sus razas, cuidados, características y todo lo relacionado con estos increíbles animales. 
                 ¡Explora y disfruta!
             </p>
-            <!-- 
-            <button onclick="mostrarMensaje()">
-                Conocer más
-            </button>
-             -->
         </div>
     </section>
     <!-- =========================
@@ -154,7 +141,7 @@
             <div class="product-grid">
                 <article class="product-card">
                     <div class="product-media">
-                        <img src="Productos/Gorra1.jpg" alt="Gorra con bordado a mano">
+                        <img src="Gorra1.jpg" alt="Gorra con bordado a mano">
                         <span class="product-badge">Artesanal</span>
                     </div>
                     <div class="product-body">
@@ -166,7 +153,7 @@
                 </article>
                 <article class="product-card">
                     <div class="product-media">
-                        <img src="Productos/Gorra2.jpg" alt="Gorra con estrella">
+                        <img src="Gorra2.jpg" alt="Gorra con estrella">
                         <span class="product-badge">Campo</span>
                     </div>
                     <div class="product-body">
@@ -178,7 +165,7 @@
                 </article>
                 <article class="product-card">
                     <div class="product-media">
-                        <img src="Productos/Gorra3.jpg" alt="Gorra de algodón">
+                        <img src="Gorra3.jpg" alt="Gorra de algodón">
                         <span class="product-badge">Clásica</span>
                     </div>
                     <div class="product-body">
@@ -203,7 +190,7 @@
             <div class="product-grid">
                 <article class="product-card">
                     <div class="product-media">
-                        <img src="Productos/Sombrero1.jpg" alt="Sombrero con bordado a mano">
+                        <img src="Sombrero1.jpg" alt="Sombrero con bordado a mano">
                         <span class="product-badge">Artesanal</span>
                     </div>
                     <div class="product-body">
@@ -215,7 +202,7 @@
                 </article>
                 <article class="product-card">
                     <div class="product-media">
-                        <img src="Productos/Sombrero2.jpg" alt="Sombrero con estrella">
+                        <img src="Sombrero2.jpg" alt="Sombrero con estrella">
                         <span class="product-badge">Campo</span>
                     </div>
                     <div class="product-body">
@@ -227,7 +214,7 @@
                 </article>
                 <article class="product-card">
                     <div class="product-media">
-                        <img src="Productos/Sombrero3.jpg" alt="Sombrero de algodón">
+                        <img src="Sombrero3.jpg" alt="Sombrero de algodón">
                         <span class="product-badge">Clásico</span>
                     </div>
                     <div class="product-body">
@@ -252,7 +239,7 @@
             <div class="product-grid">
                 <article class="product-card">
                     <div class="product-media">
-                        <img src="Productos/Poncho1.jpg" alt="Poncho con bordado a mano">
+                        <img src="Poncho1.jpg" alt="Poncho con bordado a mano">
                         <span class="product-badge">Artesanal</span>
                     </div>
                     <div class="product-body">
@@ -264,7 +251,7 @@
                 </article>
                 <article class="product-card">
                     <div class="product-media">
-                        <img src="Productos/Poncho2.jpg" alt="Poncho estrella">
+                        <img src="Poncho2.jpg" alt="Poncho estrella">
                         <span class="product-badge">Campo</span>
                     </div>
                     <div class="product-body">
@@ -276,7 +263,7 @@
                 </article>
                 <article class="product-card">
                     <div class="product-media">
-                        <img src="Productos/Poncho3.jpg" alt="Poncho de algodón">
+                        <img src="Poncho3.jpg" alt="Poncho de algodón">
                         <span class="product-badge">Clásico</span>
                     </div>
                     <div class="product-body">
@@ -300,15 +287,15 @@
             <p class="section-intro">Momentos de doma, cabalgata y trabajo en pesebrera. Haz clic en una imagen para ampliarla.</p>
             <div class="galeria-grid">
                 <figure class="galeria-item">
-                    <img src="FotosCaballos/Doma.jpg" alt="Doma de caballo" loading="lazy">
+                    <img src="Doma.jpg" alt="Doma de caballo" loading="lazy">
                     <figcaption>Doma y confianza</figcaption>
                 </figure>
                 <figure class="galeria-item">
-                    <img src="FotosCaballos/Paseo.jpg" alt="Paseo a caballo" loading="lazy">
+                    <img src="Paseo.jpg" alt="Paseo a caballo" loading="lazy">
                     <figcaption>Paseo por el potrero</figcaption>
                 </figure>
                 <figure class="galeria-item">
-                    <img src="FotosCaballos/Pesebrera.jpg" alt="Trabajo en pesebrera" loading="lazy">
+                    <img src="Pesebrera.jpg" alt="Trabajo en pesebrera" loading="lazy">
                     <figcaption>Trabajo en pesebrera</figcaption>
                 </figure>
             </div>
