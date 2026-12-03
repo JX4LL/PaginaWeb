@@ -615,7 +615,7 @@ function addProductToUserCart(userId, producto) {
     if (!overlay || !container) return;
 
     const claveSesion = "pasionCaballoIntroVista";
-    const MODELO_GLB_URL = "Modelos/Caballo.glb"; // Cambia esta ruta a tu archivo .glb
+    const MODELO_GLB_URL = "Caballo.glb"; // Cambia esta ruta a tu archivo .glb
 
     if (sessionStorage.getItem(claveSesion) === "true") {
         overlay.remove();
